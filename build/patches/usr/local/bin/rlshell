@@ -1,0 +1,38 @@
+#!/bin/sh
+# ═══════════════════════════════════════════════════════
+#  rlshell — Revoluxion OS session launcher
+#  Hosts the Liquid Glass shell in a kiosk browser window.
+#  Prefers Waterfox (our default browser), falls back to Firefox ESR.
+# ═══════════════════════════════════════════════════════
+SHELL_URL="file:///usr/share/revoluxion/shell/index.html"
+
+find_browser() {
+  for b in waterfox waterfox-g3 waterfox-g4 firefox-esr firefox; do
+    if command -v "$b" >/dev/null 2>&1; then
+      echo "$b"
+      return 0
+    fi
+  done
+  # tarball install location (Waterfox hook)
+  if [ -x /opt/waterfox/waterfox ]; then
+    echo /opt/waterfox/waterfox
+    return 0
+  fi
+  return 1
+}
+
+BROWSER="$(find_browser)" || {
+  xterm -e 'echo "No browser found for rlshell; starting openbox instead."; sleep 5'
+  exec openbox-session
+}
+
+# dedicated profile so the OS shell never mixes with the user's browsing
+PROFILE="${HOME}/.cache/rlshell-profile"
+mkdir -p "$PROFILE"
+
+exec "$BROWSER" \
+  --kiosk \
+  --no-first-run \
+  --no-default-browser-check \
+  --profile "$PROFILE" \
+  --new-window "$SHELL_URL"

@@ -45,6 +45,17 @@
   --dur-2: 220ms;
   --dur-3: 380ms;
   --dur-4: 560ms;
+  --dur-boot: 700ms;
+  --dur-fast: 160ms;
+  --dur-out: 200ms;
+  --dur-toast: 240ms;
+  --dur-close: 260ms;
+  --dur-fade: 300ms;
+  --dur-min: 420ms;
+  --delay-1: 150ms;
+  --delay-2: 400ms;
+  --delay-3: 650ms;
+  --stagger: 30ms;
 
   /* — type — */
   --rl-font: "Inter var", "Inter", -apple-system, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;

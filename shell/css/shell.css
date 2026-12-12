@@ -8,7 +8,7 @@
   transition: opacity 600ms var(--ease-out), visibility 600ms;
 }
 #boot.done { opacity: 0; visibility: hidden; }
-.boot-logo { display: flex; align-items: center; gap: 16px; animation: rl-pop-in 700ms var(--ease-spring) both; }
+.boot-logo { display: flex; align-items: center; gap: 16px; animation: rl-pop-in var(--dur-boot) var(--ease-spring) both; }
 .boot-word { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
 .boot-thin { font-weight: 300; color: var(--rl-ink-2); }
 .boot-bar {
@@ -20,7 +20,7 @@
   background: linear-gradient(90deg, var(--rl-accent), var(--rl-accent-hi));
   animation: rl-bar-fill 1.6s var(--ease-out) both;
 }
-.boot-motto { margin: 0; color: var(--rl-ink-2); font-size: 12.5px; letter-spacing: .02em; animation: rl-fade-in 900ms 400ms both; }
+.boot-motto { margin: 0; color: var(--rl-ink-2); font-size: 12.5px; letter-spacing: .02em; animation: rl-fade-in var(--dur-4) var(--delay-2) both; }
 
 /* ─────────────── Wallpaper ─────────────── */
 #desktop { position: fixed; inset: 0; }
@@ -101,8 +101,8 @@
   animation: rl-window-in var(--dur-3) var(--ease-spring) both;
   transition: box-shadow var(--dur-2) var(--ease-out);
 }
-.window.closing { animation: rl-window-out 260ms var(--ease-in) both; }
-.window.minimizing { animation: rl-window-minimize 420ms var(--ease-in) both; }
+.window.closing { animation: rl-window-out var(--dur-close) var(--ease-in) both; }
+.window.minimizing { animation: rl-window-minimize var(--dur-min) var(--ease-in) both; }
 .window.maximized { border-radius: 0; }
 .window:not(.focused) { filter: saturate(.9); }
 .window:not(.focused) .win-head { opacity: .8; }
@@ -202,7 +202,7 @@
   padding: 18px;
   animation: rl-pop-in var(--dur-3) var(--ease-spring) both;
 }
-#launcher.closing { animation: rl-pop-out 200ms var(--ease-in) both; }
+#launcher.closing { animation: rl-pop-out var(--dur-out) var(--ease-in) both; }
 .ln-search {
   display: flex; align-items: center; gap: 10px;
   padding: 12px 16px; border-radius: var(--rl-r-md);
@@ -247,7 +247,7 @@
   width: 320px; padding: 14px;
   animation: rl-pop-in var(--dur-3) var(--ease-spring) both;
 }
-#control-center.closing, #notif-center.closing { animation: rl-pop-out 200ms var(--ease-in) both; }
+#control-center.closing, #notif-center.closing { animation: rl-pop-out var(--dur-out) var(--ease-in) both; }
 .cc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .cc-tile {
   display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto;
@@ -324,7 +324,7 @@
   animation: rl-toast-in var(--dur-3) var(--ease-spring) both;
   cursor: pointer;
 }
-.toast.leaving { animation: rl-toast-out 240ms var(--ease-in) both; }
+.toast.leaving { animation: rl-toast-out var(--dur-toast) var(--ease-in) both; }
 .toast .t-ico { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--rl-fill-2); }
 .toast b { font-size: 12.5px; display: block; }
 .toast p { margin: 3px 0 0; font-size: 11.5px; color: var(--rl-ink-1); line-height: 1.45; }
@@ -336,7 +336,7 @@
   background: rgba(5,6,10,.35);
   animation: rl-fade-in var(--dur-3) both;
 }
-#welcome.closing { animation: rl-fade-out 300ms var(--ease-in) both; }
+#welcome.closing { animation: rl-fade-out var(--dur-fade) var(--ease-in) both; }
 .wc-card { width: min(480px, 90vw); padding: 34px; text-align: center; animation: rl-pop-in var(--dur-4) var(--ease-spring) both; }
 .wc-card h1 { font-size: 24px; margin: 16px 0 6px; letter-spacing: -.02em; font-weight: 700; }
 .wc-card h1 em { font-style: normal; color: var(--rl-accent-hi); }
@@ -403,7 +403,7 @@
 .files-main { padding: 14px 16px; overflow: auto; }
 .files-crumb { display: flex; gap: 6px; color: var(--rl-ink-2); font-size: 11.5px; margin-bottom: 12px; font-family: var(--rl-mono); }
 .file-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
-.file-item { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 12px 6px; border-radius: var(--rl-r-md); transition: background var(--dur-2), transform var(--dur-2) var(--ease-snap); animation: rl-pop-in var(--dur-3) var(--ease-spring) both; animation-delay: calc(var(--i,0)*24ms); }
+.file-item { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 12px 6px; border-radius: var(--rl-r-md); transition: background var(--dur-2), transform var(--dur-2) var(--ease-snap); animation: rl-pop-in var(--dur-3) var(--ease-spring) both; animation-delay: calc(var(--i,0) * var(--stagger)); }
 .file-item:hover { background: var(--rl-fill-hover); transform: translateY(-3px); }
 .file-item:active { transform: scale(.95); }
 .file-item .f-ico { font-size: 26px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.3)); }
@@ -411,7 +411,7 @@
 
 /* ── Terminal ── */
 .term { height: 100%; background: rgba(6,7,12,.55); padding: 14px 16px; font: 12.5px/1.55 var(--rl-mono); color: #d6ddf0; overflow: auto; cursor: text; }
-.term .t-line { white-space: pre-wrap; word-break: break-word; animation: rl-fade-in 160ms both; }
+.term .t-line { white-space: pre-wrap; word-break: break-word; animation: rl-fade-in var(--dur-fast) both; }
 .term .t-prompt { color: var(--rl-accent-hi); }
 .term .t-dir { color: #7dd3fc; }
 .term .t-ok { color: var(--rl-good); }
@@ -450,7 +450,7 @@
 .mon-bar { height: 12px; border-radius: var(--rl-r-full); background: var(--rl-fill-1); overflow: hidden; margin: 4px 0 18px; }
 .mon-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--rl-good), var(--rl-warn) 70%, var(--rl-bad)); transition: width var(--dur-4) var(--ease-spring); }
 .mon-list { display: flex; flex-direction: column; gap: 7px; }
-.mon-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--rl-r-sm); background: var(--rl-fill-0); border: 1px solid var(--rl-line); font-size: 12px; animation: rl-slide-right var(--dur-3) var(--ease-spring) both; animation-delay: calc(var(--i,0)*40ms); }
+.mon-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--rl-r-sm); background: var(--rl-fill-0); border: 1px solid var(--rl-line); font-size: 12px; animation: rl-slide-right var(--dur-3) var(--ease-spring) both; animation-delay: calc(var(--i,0) * var(--stagger)); }
 .mon-row .m-name { flex: 1; font-weight: 600; }
 .mon-row .m-val { font-family: var(--rl-mono); color: var(--rl-ink-1); }
 .mon-row .m-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rl-good); }

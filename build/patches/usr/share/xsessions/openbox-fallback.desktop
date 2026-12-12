@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=Openbox (fallback)
+Comment=Lightweight session — use this if the shell fails to start
+Exec=openbox-session
+Type=Application

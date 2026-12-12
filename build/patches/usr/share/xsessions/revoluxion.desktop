@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Revoluxion OS
+Comment=Liquid Glass desktop — a light OS makes the PC cost less
+Exec=/usr/local/bin/rlshell
+Type=Application
+DesktopNames=Revoluxion
+X-GDM-SessionRegisters=true

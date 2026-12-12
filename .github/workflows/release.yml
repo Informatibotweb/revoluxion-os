@@ -3,6 +3,12 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: "Architecture to build"
+        required: false
+        default: "amd64"
 
 permissions:
   contents: write
@@ -13,9 +19,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Lint shell sources (no deps, plain JS/CSS/HTML)
+      - name: Lint shell sources (plain JS, ES modules)
         run: |
-          node --check shell/js/app.js 2>/dev/null || for f in shell/js/*.js; do node --input-type=module --check < "$f"; done
+          for f in shell/js/*.js; do
+            node --input-type=module --check < "$f"
+          done
           echo "✓ JS syntax OK"
 
       - name: Enforce design-token discipline (no hardcoded motion values)
@@ -32,6 +40,7 @@ jobs:
   build-iso:
     needs: shell-check
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -39,25 +48,33 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y live-build debootstrap
 
       - name: Build ISO
-        run: sudo ./build/build-iso.sh --arch amd64
+        run: sudo ./build/build-iso.sh --arch ${{ github.event.inputs.arch || 'amd64' }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: revoluxion-os-iso
-          path: distro/*.iso*
+          path: |
+            distro/*.iso
+            distro/*.sha256
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: distro/*
+          files: |
+            distro/*.iso
+            distro/*.sha256
           body: |
             Revoluxion OS ${{ github.ref_name }}
 
             **Basta un OS leggero per far costare il PC di meno.**
 
             - Desktop: rlshell (Liquid Glass)
-            - Browser: Waterfox
+            - Browser: Waterfox (falls back to Firefox ESR)
             - Session RAM budget: ≤ 1.5 GB
             - Architectures: amd64 (i386/arm64 via `--arch`)
+
+            Write the ISO to a USB stick and boot it. Username: `user`.

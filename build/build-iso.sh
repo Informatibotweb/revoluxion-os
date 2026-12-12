@@ -43,7 +43,6 @@ lb config \
   --distribution stable \
   --architectures "$ARCH" \
   --binary-images iso-hybrid \
-  --bootloaders isolinux \
   --debian-installer false \
   --iso-application "Revoluxion OS" \
   --iso-publisher "Revoluxion OS Project" \
@@ -54,8 +53,7 @@ lb config \
   --firmware-chroot false \
   --memtest false \
   --security true \
-  --updates true \
-  --clean
+  --updates true
 
 # package sets
 cp "$ROOT/build/package-lists/"*.list.chroot "$BUILD_DIR/config/package-lists/" 2>/dev/null || true
@@ -106,11 +104,45 @@ exit 0
 HOOK
 chmod +x "$BUILD_DIR/config/hooks/revoluxion-branding.chroot"
 
+# Waterfox — the default browser. Installed from the official CDN inside
+# the chroot; tolerated failure (firefox-esr from the package list is the
+# guaranteed shell host, so the ISO boots either way).
+mkdir -p "$BUILD_DIR/config/hooks"
+cat > "$BUILD_DIR/config/hooks/revoluxion-waterfox.chroot" <<'HOOK'
+#!/bin/sh
+set -e
+WF_VERSION="6.7.9"
+WF_URL="https://cdn.waterfox.com/waterfox/releases/${WF_VERSION}/Linux_x86_64/waterfox-${WF_VERSION}.tar.bz2"
+echo "→ installing Waterfox ${WF_VERSION}…"
+if curl -fsSL --retry 3 -o /tmp/waterfox.tar.bz2 "$WF_URL"; then
+  mkdir -p /opt/waterfox
+  tar -xjf /tmp/waterfox.tar.bz2 -C /opt/waterfox --strip-components=1
+  rm -f /tmp/waterfox.tar.bz2
+  ln -sf /opt/waterfox/waterfox /usr/local/bin/waterfox
+  cat > /usr/share/applications/waterfox.desktop <<EOF
+[Desktop Entry]
+Name=Waterfox
+Comment=Revoluxion OS default browser
+Exec=/opt/waterfox/waterfox %u
+Type=Application
+Categories=Network;WebBrowser;
+EOF
+  echo "✓ Waterfox installed"
+else
+  echo "! Waterfox download failed — firefox-esr remains the shell host"
+fi
+exit 0
+HOOK
+chmod +x "$BUILD_DIR/config/hooks/revoluxion-waterfox.chroot"
+
+# ensure the session script is executable in the image
+chmod +x "$BUILD_DIR/config/includes.chroot/usr/local/bin/rlshell" 2>/dev/null || true
+
 # ── 4. build ────────────────────────────────────────────────────
 lb build 2>&1 | tee build.log
 
 # ── 5. collect artifact ─────────────────────────────────────────
-ISO="$(ls -t binary.iso live-image-*.iso 2>/dev/null | head -1 || true)"
+ISO="$(ls -t ./*.iso 2>/dev/null | head -1 || true)"
 if [[ -z "$ISO" ]]; then
   echo "ERROR: no ISO produced — see $BUILD_DIR/build.log" >&2
   exit 1
@@ -118,8 +150,12 @@ fi
 OUT="$ISO_DIR/revoluxion-os-${VERSION}-${ARCH}.iso"
 mv "$ISO" "$OUT"
 
-# checksums for the release
-( cd "$ISO_DIR" && shasum -a 256 "$(basename "$OUT")" > "$(basename "$OUT").sha256" )
+# checksums for the release (sha256sum on Linux, shasum on macOS)
+if command -v sha256sum >/dev/null; then
+  ( cd "$ISO_DIR" && sha256sum "$(basename "$OUT")" > "$(basename "$OUT").sha256" )
+else
+  ( cd "$ISO_DIR" && shasum -a 256 "$(basename "$OUT")" > "$(basename "$OUT").sha256" )
+fi
 
 echo "═══ done ═══"
 echo "  ISO:    $OUT"

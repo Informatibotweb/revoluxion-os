@@ -1,43 +1,47 @@
-# Minimal package set — the whole point is what is NOT here.
-# No GNOME, no KDE, no Electron, no libreoffice, no games.
+# Revoluxion OS — minimal package set (real Debian packages only).
+# The whole point is what is NOT here: no GNOME, no KDE, no Electron,
+# no LibreOffice, no games. Desktop = lightdm + openbox + rlshell.
 
-# base system
-base-system
-coreutils
+# ── live system essentials ──
+live-boot
+live-config
 systemd
 systemd-sysv
 dbus
+dbus-x11
 
-# kernel (single flavour, no debug symbols)
+# ── kernel (single flavour, no debug symbols) ──
 linux-image-amd64
 
-# graphics: modesetting only, no 3D stack bloat
+# ── graphics: Xorg only, no 3D stack bloat ──
 xserver-xorg-core
-xserver-xorg-video-modesetting
-xwayland
-mesa-utils
+xserver-xorg-input-libinput
+xserver-xorg-video-all
+x11-xserver-utils
+xauth
 
-# rlwm compositor host + shell WebView bridge
-revoluxion-shell
+# ── session: display manager + lightweight WM as fallback ──
+lightdm
+openbox
+xterm
 
-# audio / network / bluetooth (thin)
+# ── the shell host: Waterfox is installed by hook (revoluxion-waterfox);
+#    firefox-esr is the guaranteed fallback so the ISO always boots to rlshell ──
+firefox-esr
+
+# ── audio / network / bluetooth (thin) ──
 pipewire
 pipewire-pulse
 wireplumber
 network-manager
 bluez
 
-# default applications — Waterfox only, no Chromium
-waterfox-g-classic
-revoluxion-assistant
-
-# utilities
-nano
+# ── utilities ──
+sudo
 less
 curl
 ca-certificates
 zram-tools
-
-# locale (just English + Italian at launch)
+fonts-dejavu-core
+fonts-liberation
 locales
-locales-all
