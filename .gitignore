@@ -1,0 +1,15 @@
+# build artifacts
+build/.work/
+distro/
+*.iso
+*.iso.sha256
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+node_modules/
+
+# local env
+.env
+*.local

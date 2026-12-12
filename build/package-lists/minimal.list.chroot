@@ -1,0 +1,43 @@
+# Minimal package set — the whole point is what is NOT here.
+# No GNOME, no KDE, no Electron, no libreoffice, no games.
+
+# base system
+base-system
+coreutils
+systemd
+systemd-sysv
+dbus
+
+# kernel (single flavour, no debug symbols)
+linux-image-amd64
+
+# graphics: modesetting only, no 3D stack bloat
+xserver-xorg-core
+xserver-xorg-video-modesetting
+xwayland
+mesa-utils
+
+# rlwm compositor host + shell WebView bridge
+revoluxion-shell
+
+# audio / network / bluetooth (thin)
+pipewire
+pipewire-pulse
+wireplumber
+network-manager
+bluez
+
+# default applications — Waterfox only, no Chromium
+waterfox-g-classic
+revoluxion-assistant
+
+# utilities
+nano
+less
+curl
+ca-certificates
+zram-tools
+
+# locale (just English + Italian at launch)
+locales
+locales-all

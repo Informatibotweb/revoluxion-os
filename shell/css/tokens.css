@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════════════════════
+   Revoluxion OS — design tokens ("Liquid Glass")
+   Docs: docs/design-system.md — never hardcode values elsewhere.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* — raw color (dark) — */
+  --rl-ink-0:   #ffffff;
+  --rl-ink-1:   rgba(255,255,255,.72);
+  --rl-ink-2:   rgba(255,255,255,.46);
+  --rl-ink-3:   rgba(255,255,255,.26);
+  --rl-line:    rgba(255,255,255,.14);
+  --rl-line-hi: rgba(255,255,255,.24);
+
+  --rl-accent:    #7c9cff;
+  --rl-accent-hi: #a5b9ff;
+  --rl-accent-dk: #4f6ef7;
+  --rl-good:  #4ade80;
+  --rl-warn:  #fbbf24;
+  --rl-bad:   #fb7185;
+
+  --rl-tint-1: #2b3a67;   /* wallpaper-derived, set by JS */
+  --rl-tint-2: #6d3b6b;
+
+  /* — glass fills — */
+  --rl-fill-0: rgba(255,255,255,.05);
+  --rl-fill-1: rgba(255,255,255,.08);
+  --rl-fill-2: rgba(255,255,255,.12);
+  --rl-fill-3: rgba(18,20,28,.62);
+  --rl-fill-hover: rgba(255,255,255,.14);
+
+  /* — radii — */
+  --rl-r-sm: 10px;
+  --rl-r-md: 16px;
+  --rl-r-lg: 24px;
+  --rl-r-xl: 32px;
+  --rl-r-full: 999px;
+
+  /* — motion — */
+  --ease-spring: cubic-bezier(.2,.9,.25,1.15);
+  --ease-snap:   cubic-bezier(.3,1.4,.4,1);
+  --ease-out:    cubic-bezier(.16,1,.3,1);
+  --ease-in:     cubic-bezier(.7,0,.84,0);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 380ms;
+  --dur-4: 560ms;
+
+  /* — type — */
+  --rl-font: "Inter var", "Inter", -apple-system, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --rl-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
+
+  /* — elevation — */
+  --rl-shadow-1: 0 4px 16px rgba(0,0,0,.22);
+  --rl-shadow-2: 0 12px 40px rgba(0,0,0,.35);
+  --rl-shadow-3: 0 28px 80px rgba(0,0,0,.48);
+  --rl-glow: 0 0 0 1px var(--rl-line), 0 8px 32px rgba(0,0,0,.3);
+
+  /* — layout — */
+  --tb-h: 34px;
+  --dock-size: 52px;
+  --dock-gap: 10px;
+}
+
+/* light theme: swap raw layer only */
+[data-theme="light"] {
+  --rl-ink-0:   #14161d;
+  --rl-ink-1:   rgba(20,22,29,.74);
+  --rl-ink-2:   rgba(20,22,29,.52);
+  --rl-ink-3:   rgba(20,22,29,.30);
+  --rl-line:    rgba(255,255,255,.55);
+  --rl-line-hi: rgba(255,255,255,.85);
+  --rl-fill-0: rgba(255,255,255,.30);
+  --rl-fill-1: rgba(255,255,255,.42);
+  --rl-fill-2: rgba(255,255,255,.56);
+  --rl-fill-3: rgba(250,250,255,.72);
+  --rl-fill-hover: rgba(255,255,255,.72);
+  --rl-shadow-1: 0 4px 16px rgba(30,40,80,.14);
+  --rl-shadow-2: 0 12px 40px rgba(30,40,80,.20);
+  --rl-shadow-3: 0 28px 80px rgba(30,40,80,.26);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0; height: 100%;
+  font-family: var(--rl-font);
+  font-size: 13px;
+  color: var(--rl-ink-0);
+  background: #0a0b10;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+}
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; padding: 0; }
+::selection { background: color-mix(in srgb, var(--rl-accent) 45%, transparent); }
+
+:focus-visible {
+  outline: 2px solid var(--rl-accent-hi);
+  outline-offset: 2px;
+  border-radius: var(--rl-r-sm);
+}
+
+kbd {
+  font: 600 10px/1 var(--rl-mono);
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--rl-fill-2);
+  border: 1px solid var(--rl-line);
+  color: var(--rl-ink-1);
+}
+
+/* scrollbars — thin glass */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--rl-fill-2);
+  border-radius: var(--rl-r-full);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--rl-ink-3); background-clip: content-box; }

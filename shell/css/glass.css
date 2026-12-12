@@ -1,0 +1,72 @@
+/* ═══════════ Liquid Glass surfaces ═══════════
+   Elevation = blur + fill + shadow. Never a different color. */
+
+.glass-thin,
+.glass,
+.glass-deep,
+.glass-solid {
+  position: relative;
+  border: 1px solid var(--rl-line);
+  color: var(--rl-ink-0);
+  isolation: isolate;
+}
+
+/* animated sheen that follows pointer — set --mx/--my by JS */
+.glass-thin::after,
+.glass::after,
+.glass-deep::after,
+.glass-solid::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(255,255,255,.10),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+.glass-thin:hover::after,
+.glass:hover::after,
+.glass-deep:hover::after { opacity: 1; }
+
+.glass-thin {
+  background: var(--rl-fill-0);
+  backdrop-filter: blur(20px) saturate(1.6) brightness(1.05);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6) brightness(1.05);
+  box-shadow: var(--rl-shadow-1), inset 0 1px 0 rgba(255,255,255,.14);
+  border-radius: var(--rl-r-md);
+}
+
+.glass {
+  background: var(--rl-fill-1);
+  backdrop-filter: blur(32px) saturate(1.6) brightness(1.05);
+  -webkit-backdrop-filter: blur(32px) saturate(1.6) brightness(1.05);
+  box-shadow: var(--rl-shadow-2), inset 0 1px 0 rgba(255,255,255,.16);
+  border-radius: var(--rl-r-lg);
+}
+
+.glass-deep {
+  background: var(--rl-fill-2);
+  backdrop-filter: blur(48px) saturate(1.7) brightness(1.06);
+  -webkit-backdrop-filter: blur(48px) saturate(1.7) brightness(1.06);
+  box-shadow: var(--rl-shadow-3), inset 0 1px 0 rgba(255,255,255,.20);
+  border-radius: var(--rl-r-xl);
+  border-color: var(--rl-line-hi);
+}
+
+.glass-solid {
+  background: var(--rl-fill-3);
+  backdrop-filter: blur(64px) saturate(1.5);
+  -webkit-backdrop-filter: blur(64px) saturate(1.5);
+  box-shadow: var(--rl-shadow-3), inset 0 1px 0 rgba(255,255,255,.18);
+  border-radius: var(--rl-r-lg);
+  border-color: var(--rl-line-hi);
+}
+
+/* focus dimming: shell behind an active window loses saturation */
+body.window-focused .wallpaper { filter: saturate(.72) brightness(.82); }
+.wallpaper { transition: filter var(--dur-3) var(--ease-out); }

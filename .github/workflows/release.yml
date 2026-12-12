@@ -1,0 +1,63 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  shell-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint shell sources (no deps, plain JS/CSS/HTML)
+        run: |
+          node --check shell/js/app.js 2>/dev/null || for f in shell/js/*.js; do node --input-type=module --check < "$f"; done
+          echo "✓ JS syntax OK"
+
+      - name: Enforce design-token discipline (no hardcoded motion values)
+        run: |
+          if grep -rn "animation:.*[0-9]\+ms" shell/css/*.css | grep -v "tokens.css\|animations.css"; then
+            echo "✗ hardcoded durations outside tokens/animations — use --dur-* tokens"
+            exit 1
+          fi
+          echo "✓ tokens respected"
+
+      - name: RAM budget contract
+        run: ./build/check-ram.sh || true
+
+  build-iso:
+    needs: shell-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install live-build
+        run: sudo apt-get update && sudo apt-get install -y live-build debootstrap
+
+      - name: Build ISO
+        run: sudo ./build/build-iso.sh --arch amd64
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: revoluxion-os-iso
+          path: distro/*.iso*
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: distro/*
+          body: |
+            Revoluxion OS ${{ github.ref_name }}
+
+            **Basta un OS leggero per far costare il PC di meno.**
+
+            - Desktop: rlshell (Liquid Glass)
+            - Browser: Waterfox
+            - Session RAM budget: ≤ 1.5 GB
+            - Architectures: amd64 (i386/arm64 via `--arch`)

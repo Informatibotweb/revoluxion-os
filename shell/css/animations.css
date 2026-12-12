@@ -1,0 +1,101 @@
+/* ═══════════ Motion — every element arrives, none pops ═══════════ */
+
+@keyframes rl-fade-in   { from { opacity: 0 } to { opacity: 1 } }
+@keyframes rl-fade-out  { from { opacity: 1 } to { opacity: 0 } }
+
+@keyframes rl-pop-in {
+  from { opacity: 0; transform: scale(.92) translateY(10px); filter: blur(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0);      filter: blur(0); }
+}
+@keyframes rl-pop-out {
+  from { opacity: 1; transform: scale(1);      filter: blur(0); }
+  to   { opacity: 0; transform: scale(.95) translateY(6px); filter: blur(4px); }
+}
+
+@keyframes rl-slide-up {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+@keyframes rl-slide-down {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes rl-slide-right {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes rl-window-in {
+  from { opacity: 0; transform: scale(.94) translateY(18px); filter: blur(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0);      filter: blur(0); }
+}
+@keyframes rl-window-out {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(.96) translateY(10px); filter: blur(6px); }
+}
+@keyframes rl-window-minimize {
+  from { opacity: 1; transform: scale(1) translate(0,0); filter: blur(0); }
+  to   { opacity: 0; transform: scale(.18) translate(var(--genie-x,0), var(--genie-y,300px)); filter: blur(8px); }
+}
+
+@keyframes rl-shake {
+  10%,90% { transform: translateX(-2px) }
+  20%,80% { transform: translateX(4px) }
+  30%,50%,70% { transform: translateX(-6px) }
+  40%,60% { transform: translateX(6px) }
+}
+
+@keyframes rl-spin { to { transform: rotate(360deg) } }
+
+@keyframes rl-pulse {
+  0%,100% { opacity: 1; transform: scale(1) }
+  50%     { opacity: .55; transform: scale(.92) }
+}
+
+@keyframes rl-blink { 50% { opacity: 0 } }
+
+@keyframes rl-aurora {
+  0%   { background-position: 0% 50%, 100% 50%, 50% 0%;   }
+  33%  { background-position: 100% 50%, 0% 50%,   50% 100%; }
+  66%  { background-position: 50% 100%, 50% 0%,   100% 50%; }
+  100% { background-position: 0% 50%, 100% 50%,  50% 0%;   }
+}
+
+@keyframes rl-shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+@keyframes rl-toast-in {
+  from { opacity: 0; transform: translateX(40px) scale(.94); filter: blur(6px); }
+  to   { opacity: 1; transform: translateX(0)    scale(1);   filter: blur(0); }
+}
+@keyframes rl-toast-out {
+  to { opacity: 0; transform: translateX(30px) scale(.96); filter: blur(4px); }
+}
+
+@keyframes rl-bar-fill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+
+/* entrance helpers */
+.anim-pop      { animation: rl-pop-in var(--dur-3) var(--ease-spring) both; }
+.anim-slide-up { animation: rl-slide-up var(--dur-3) var(--ease-spring) both; }
+
+/* stagger children of any container */
+[data-stagger] > * {
+  opacity: 0;
+  animation: rl-pop-in var(--dur-3) var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* reduced motion: the whole OS respects the user */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
+  animation-duration: 1ms !important;
+  transition-duration: 1ms !important;
+}
