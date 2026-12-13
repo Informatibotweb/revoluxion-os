@@ -28,6 +28,14 @@ It exits non-zero if any boot path is broken, and the release build runs it
 automatically — a regression here fails CI instead of shipping an image that
 strands machines in a UEFI shell.
 
+> **macOS will not double-click-mount this image** — `hdiutil attach` reports
+> *no attachable filesystem*. That is normal for any hybrid image carrying an
+> EFI (`0xEF`) partition: Debian's own `13.8.0` netinst was checked side by
+> side and fails with the exact same error, while its MBR, GPT and FAT layout
+> match ours entry for entry. Verify with the two commands above instead of
+> mounting; to inspect the boot payload, extract the EFI partition (it is a
+> plain FAT volume holding `EFI/BOOT/BOOTX64.EFI`).
+
 ## 2. QEMU
 
 ```bash
@@ -70,6 +78,7 @@ Then **Start**. Expected sequence:
 |---|---|---|
 | `SPICE GL failed to initialize ANGLE display`, then "internal error … SPICE server" | QEMU's GL backend cannot start; the second error is only the fallout of the first | Display → renderer **Apple Core OpenGL** or *Disabled*; GPU **VirtIO/VGA** |
 | `UEFI Interactive Shell v2.2` and `'startup.nsh' is not recognized` | An ISO without an EFI boot entry (any image older than the hybrid rebuild) | Re-download the current release, keep **EFI** enabled |
+| `hdiutil: attach failed … no attachable filesystem` when double-clicking the ISO on macOS | macOS refuses to attach the `0xEF` EFI partition of a hybrid image — Debian and Ubuntu ISOs fail identically | Expected, not a defect: verify with `shasum -a 256 -c` and `verify-iso-boot.py`, then boot in UTM/QEMU |
 | Black screen right after the GRUB menu | renderer / modesetting | apply the SPICE fix above, or pick the *failsafe* entry (`nomodeset`) |
 | Text login prompt instead of the desktop | LightDM not reached | `systemctl status lightdm`, check `/etc/lightdm/lightdm.conf.d/10-revoluxion.conf` and `default.target → graphical.target` |
 | Desktop is a bare window manager | `rlshell` found no browser | `rlshell` needs `waterfox` or `firefox-esr`; without one it execs `openbox-session` |
