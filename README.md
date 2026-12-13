@@ -84,12 +84,18 @@ revoluxion-os/
 
 Requirements: Debian/Ubuntu host, ~10 GB free disk, `live-build` (the script
 installs it). Builds `amd64` by default; pass `--arch i386|arm64` for others.
-
 The image boots **legacy BIOS and UEFI** — from optical media, a VM, or a USB
 stick written in DD mode. The script builds the El Torito EFI image itself
 (`build/efi/make-efi-image.sh`, pulls in `grub-common grub-efi-amd64-bin
 dosfstools mtools` on amd64) and ends with `build/verify-iso-boot.py`, which
 fails the build if either boot path is missing from the finished image.
+
+## Trying it
+
+Download the ISO from the [latest release](https://github.com/Informatibotweb/revoluxion-os/releases),
+check the checksum, then boot it in QEMU or UTM — setup tables, the expected
+boot sequence and a troubleshooting table for the real-world failure modes are
+in [`docs/testing.md`](docs/testing.md).
 
 ## Quick preview of the shell
 
