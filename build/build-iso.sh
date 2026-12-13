@@ -33,6 +33,11 @@ command -v lb >/dev/null || {
   apt-get update -qq && apt-get install -y -qq live-build debootstrap curl
 }
 
+# workaround: live-build's binary stage mishandles multi-kernel chroots
+# (security upgrades add a second kernel; its mv of vmlinuz then fails).
+# Keeps only the newest kernel — see build/patch-live-build.sh.
+bash "$ROOT/build/patch-live-build.sh"
+
 # ── 2. project skeleton ─────────────────────────────────────────
 rm -rf "$BUILD_DIR"
 mkdir -p "$BUILD_DIR" "$ISO_DIR"

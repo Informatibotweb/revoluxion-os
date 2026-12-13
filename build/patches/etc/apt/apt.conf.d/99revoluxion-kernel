@@ -1,0 +1,6 @@
+# Revoluxion OS — single-kernel policy.
+# The binary stage of live-build runs apt upgrade and its
+# `mv binary/live/vmlinuz-* binary/live/vmlinuz` fails when more than one
+# kernel is installed (security updates add one next to the base kernel).
+# A light OS ships exactly one kernel anyway.
+APT::Keep-Installed-Kernel "false";
