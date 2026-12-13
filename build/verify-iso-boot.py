@@ -96,23 +96,26 @@ def main(path: str) -> int:
     mbr = data[:512]
     if mbr[510:512] != b"\x55\xaa":
         return fail("no MBR boot signature — isohybrid did not run")
-    found_efi_partition = False
+    efi_partition = None
     for slot in range(4):
         entry = mbr[0x1BE + slot * 16 : 0x1BE + (slot + 1) * 16]
         ptype = entry[4]
         if ptype in (0x00, 0xEE):  # empty / GPT protective
             continue
-        start = struct.unpack_from("<I", entry, 8)[0]
         if ptype == 0xEF:
-            found_efi_partition = True
-            if start != uefi[0]:
-                print(f"! MBR EFI partition starts at LBA {start}, EFI image at "
-                      f"LBA {uefi[0]} — USB UEFI boot may fail")
-            else:
-                print("✓ hybrid MBR: EFI partition points at the boot image")
-    if not found_efi_partition:
+            efi_partition = struct.unpack_from("<I", entry, 8)[0]
+    if efi_partition is None:
         print("! no 0xEF partition in the MBR — USB written with dd may not "
               "boot on UEFI-only machines (isohybrid --uefi?)")
+    else:
+        # El Torito LBAs count 2048-byte sectors, MBR partitions count
+        # 512-byte ones: 43 × 2048 and 172 × 512 are the same offset.
+        if efi_partition != uefi[0] * (ISO_SECTOR // 512):
+            print(f"! MBR EFI partition starts at 512-byte LBA {efi_partition}, "
+                  f"EFI image at {uefi[0] * (ISO_SECTOR // 512)} — "
+                  f"USB UEFI boot may fail")
+        else:
+            print("✓ hybrid MBR: EFI partition points at the boot image")
 
     print("✓ ISO boots: legacy BIOS + UEFI")
     return 0
