@@ -178,6 +178,28 @@ exit 0
 HOOK
 chmod +x "$BUILD_DIR/config/hooks/revoluxion-waterfox.chroot"
 
+# kernel cleanup: the security repo upgrades linux-image alongside the base
+# kernel, leaving two vmlinuz/initrd pairs in /boot. live-build's binary
+# stage does `mv binary/live/vmlinuz-* binary/live/vmlinuz`, which fails
+# with more than one match. Purge every kernel but the newest.
+cat > "$BUILD_DIR/config/hooks/revoluxion-kernel-cleanup.chroot" <<'HOOK'
+#!/bin/sh
+set -e
+NEWEST="$(ls -1 /boot/vmlinuz-* 2>/dev/null | sort -V | tail -n1 || true)"
+if [ -n "$NEWEST" ]; then
+  KEEP="${NEWEST#/boot/vmlinuz-}"
+  for PKG in $(dpkg-query -W -f='${Package}\n' 'linux-image-[0-9]*' 2>/dev/null || true); do
+    if [ "${PKG#linux-image-}" != "$KEEP" ]; then
+      echo "→ removing superseded kernel $PKG"
+      dpkg --purge "$PKG" >/dev/null 2>&1 || true
+    fi
+  done
+fi
+echo "→ kernels in /boot: $(ls -1 /boot/vmlinuz-* 2>/dev/null | wc -l)"
+exit 0
+HOOK
+chmod +x "$BUILD_DIR/config/hooks/revoluxion-kernel-cleanup.chroot"
+
 # ensure the session script is executable in the image
 chmod +x "$BUILD_DIR/config/includes.chroot/usr/local/bin/rlshell" 2>/dev/null || true
 
