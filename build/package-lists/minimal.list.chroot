@@ -24,6 +24,7 @@ less
 curl
 bzip2
 isolinux
+syslinux-utils
 librsvg2-bin
 ca-certificates
 zram-tools
