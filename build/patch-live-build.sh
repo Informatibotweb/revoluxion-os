@@ -13,16 +13,21 @@
 set -euo pipefail
 
 F="/usr/lib/live/build/lb_binary_linux-image"
-if [ ! -f "$F" ]; then
-  exit 0
-fi
-if grep -q 'sort -V' "$F"; then
-  exit 0   # already patched
+SYS="/usr/lib/live/build/lb_binary_syslinux"
+
+if [ -f "$F" ] && ! grep -q 'sort -V' "$F"; then
+  sed -i \
+    -e 's#cp chroot/boot/"${LINUX}"-\* "${DESTDIR}"#cp "$(ls -1 chroot/boot/"${LINUX}"-* 2>/dev/null | sort -V | tail -n1)" "${DESTDIR}"#' \
+    -e 's#cp chroot/boot/initrd.img-\* "${DESTDIR}"#cp "$(ls -1 chroot/boot/initrd.img-* 2>/dev/null | sort -V | tail -n1)" "${DESTDIR}"#' \
+    "$F"
+  echo "✓ live-build kernel copy patched (newest kernel only)"
 fi
 
-sed -i \
-  -e 's#cp chroot/boot/"${LINUX}"-\* "${DESTDIR}"#cp "$(ls -1 chroot/boot/"${LINUX}"-* 2>/dev/null | sort -V | tail -n1)" "${DESTDIR}"#' \
-  -e 's#cp chroot/boot/initrd.img-\* "${DESTDIR}"#cp "$(ls -1 chroot/boot/initrd.img-* 2>/dev/null | sort -V | tail -n1)" "${DESTDIR}"#' \
-  "$F"
-
-echo "✓ live-build kernel copy patched (newest kernel only)"
+# lb_binary_syslinux interpolates the installed kernel versions into a
+# 17-expression sed (the splash banner). With two kernels the value holds
+# a newline and GNU sed splits it, dying with "unterminated s command".
+# Keep the list to a single line.
+if [ -f "$SYS" ] && ! grep -q 'sort -u | head' "$SYS"; then
+  sed -i 's#done | sort -u)"#done | sort -u | head -n1)"#' "$SYS"
+  echo "✓ live-build kernel version list flattened"
+fi
