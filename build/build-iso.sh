@@ -56,6 +56,8 @@ lb config \
   --ignore-system-defaults \
   --initramfs live-boot \
   --initsystem systemd \
+  --mode debian \
+  --syslinux-theme live-build \
   --linux-packages linux-image \
   --mirror-bootstrap http://deb.debian.org/debian/ \
   --mirror-chroot http://deb.debian.org/debian/ \
