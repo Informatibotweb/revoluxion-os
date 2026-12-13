@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revoluxion OS — The lightest full-featured Linux desktop</title>
+  <meta name="description" content="Revoluxion OS is an open-source Linux distribution based on Debian stable: a Liquid Glass desktop that runs a full session in under 1.5 GB of RAM. Free, GPL-3.0, built for old and new PCs alike.">
+  <meta name="author" content="Revoluxion OS contributors">
+  <link rel="canonical" href="https://informatibotweb.github.io/revoluxion-os/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Revoluxion OS">
+  <meta property="og:title" content="Revoluxion OS — The lightest full-featured Linux desktop">
+  <meta property="og:description" content="Liquid glass design. Serious engineering. Under 1.5 GB of RAM. Open source, based on Debian stable.">
+  <meta property="og:url" content="https://informatibotweb.github.io/revoluxion-os/">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a5b9ff'/%3E%3Cstop offset='1' stop-color='%234f6ef7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 3c6 7 10 11.5 10 16.6C26 24.7 21.5 29 16 29S6 24.7 6 19.6C6 14.5 10 10 16 3z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+  <!-- ambient wallpaper (generated — assets are code) -->
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-blob aurora-blob--1"></span>
+    <span class="aurora-blob aurora-blob--2"></span>
+    <span class="aurora-blob aurora-blob--3"></span>
+  </div>
+
+  <!-- ═══════════ topbar ═══════════ -->
+  <header class="topbar glass" id="topbar">
+    <a class="brand" href="#intro" aria-label="Revoluxion OS — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="drop" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a5b9ff"/><stop offset="1" stop-color="#4f6ef7"/>
+          </linearGradient>
+        </defs>
+        <path d="M16 3c6 7 10 11.5 10 16.6C26 24.7 21.5 29 16 29S6 24.7 6 19.6C6 14.5 10 10 16 3z" fill="url(#drop)"/>
+      </svg>
+      <span class="brand-name">Revoluxion<span class="brand-thin">&nbsp;OS</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav-link" href="#intro">Introduction</a>
+      <a class="nav-link" href="#lightness">Lightness</a>
+      <a class="nav-link" href="#design">Design</a>
+      <a class="nav-link" href="#features">Features</a>
+      <a class="nav-link" href="#requirements">Requirements</a>
+      <a class="nav-link nav-link--cta" href="#download">Download</a>
+    </nav>
+
+    <a class="btn btn--glass btn--icon" href="https://github.com/Informatibotweb/revoluxion-os" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+      <span class="btn-label">GitHub</span>
+    </a>
+  </header>
+
+  <main>
+
+    <!-- ═══════════ hero ═══════════ -->
+    <section class="panel hero" id="intro">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Open source · GPL-3.0 · based on Debian stable</p>
+        <h1 class="hero-title">This is<br><span class="grad-text">Revoluxion OS.</span></h1>
+        <p class="hero-sub">A full-featured Linux desktop with a Liquid&nbsp;Glass interface —
+          running an entire session in <strong>under 1.5&nbsp;GB of RAM</strong>.
+          No Electron. No bloat. No new PC required.</p>
+
+        <div class="hero-badges" role="list">
+          <span class="badge" role="listitem">≤ 1.5 GB session</span>
+          <span class="badge" role="listitem">703 MB ISO</span>
+          <span class="badge" role="listitem">Idle ≈ 480 MB</span>
+          <span class="badge" role="listitem">Waterfox + Gemini</span>
+          <span class="badge" role="listitem">Runs on 2006 hardware</span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn--accent" href="https://github.com/Informatibotweb/revoluxion-os/releases/download/v0.9.0/revoluxion-os-0.9.0-amd64.iso" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6m0 0 4.2-4.2M12 13.6l-4.2-4.2M4 17.5v1.9A1.6 1.6 0 0 0 5.6 21h12.8a1.6 1.6 0 0 0 1.6-1.6v-1.9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="btn-label">Download ISO · 703 MB</span>
+          </a>
+          <a class="btn btn--glass" href="https://github.com/Informatibotweb/revoluxion-os" target="_blank" rel="noopener noreferrer">
+            <span class="btn-label">View source</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <figure class="shot shot--hero reveal" data-shot>
+        <div class="shot-frame">
+          <img src="screens/hero.png" alt="The Revoluxion OS desktop: liquid glass dock, windows and control center" loading="eager" onerror="this.closest('.shot,.feature').classList.add('is-empty');this.remove()">
+          <div class="shot-empty" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7.5h3l1.5-2h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+            <span>Screenshot placeholder — drop the file at <code>screens/hero.png</code></span>
+          </div>
+        </div>
+        <figcaption>The rlshell desktop — one compositor, one renderer, zero Electron.</figcaption>
+      </figure>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-arrow"></span>
+        <span>Scroll to continue</span>
+      </div>
+    </section>
+
+    <!-- ═══════════ lightness ═══════════ -->
+    <section class="panel" id="lightness">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>The whole point</p>
+        <h2 class="section-title">Beautiful shouldn't<br><span class="grad-text">cost gigabytes.</span></h2>
+        <p class="section-sub">Every other distro ships gigabytes of pre-rendered assets, Electron shells and
+          background daemons — then tells you to buy a €2,000 machine to run them.
+          We ship <strong>code</strong>: gradients, SVG and CSS effects generated at runtime.
+          The result is a gorgeous desktop that a 15-year-old laptop runs comfortably.</p>
+      </div>
+
+      <div class="stat-grid reveal">
+        <div class="stat glass">
+          <span class="stat-num" data-count="480">0</span><span class="stat-unit">MB</span>
+          <span class="stat-label">idle session — kernel, compositor, shell, tray</span>
+        </div>
+        <div class="stat glass">
+          <span class="stat-num" data-count="1.5">0</span><span class="stat-unit">GB</span>
+          <span class="stat-label">hard ceiling with Waterfox, apps &amp; Gemini open</span>
+        </div>
+        <div class="stat glass">
+          <span class="stat-num" data-count="703">0</span><span class="stat-unit">MB</span>
+          <span class="stat-label">complete ISO — the whole OS, one download</span>
+        </div>
+        <div class="stat glass">
+          <span class="stat-num" data-count="0">0</span><span class="stat-unit">·</span>
+          <span class="stat-label">Electron apps in core — the shell is hand-written HTML/CSS/JS</span>
+        </div>
+      </div>
+
+      <div class="split">
+        <figure class="shot reveal" data-shot>
+          <div class="shot-frame">
+            <img src="screens/memory.png" alt="The Memory Monitor app showing live per-process RAM usage" loading="lazy" onerror="this.closest('.shot,.feature').classList.add('is-empty');this.remove()">
+            <div class="shot-empty" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7.5h3l1.5-2h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+              <span>Screenshot placeholder — <code>screens/memory.png</code></span>
+            </div>
+          </div>
+          <figcaption>Memory Monitor reads cgroup stats live — the 1.5 GB contract, visible.</figcaption>
+        </figure>
+
+        <div class="rules glass reveal">
+          <h3 class="rules-title">Six rules keep us under budget</h3>
+          <ol class="rules-list">
+            <li><strong>No Electron in core.</strong> One lightweight WebView host for the whole shell.</li>
+            <li><strong>One compositor, one renderer.</strong> Every window shares a single GPU context.</li>
+            <li><strong>Lazy app start.</strong> Apps fork on first open, die after 10 min in background.</li>
+            <li><strong>Assets are code.</strong> Wallpapers, icons and glass effects are generated — no multi-MB bitmaps.</li>
+            <li><strong>Swap discipline.</strong> zram on by default (compression ratio 2), no thrashing.</li>
+            <li><strong>Measure, don't guess.</strong> CI boots the ISO in QEMU and fails the release above budget.</li>
+          </ol>
+          <a class="link-arrow" href="https://github.com/Informatibotweb/revoluxion-os/blob/main/docs/ram-budget.md" target="_blank" rel="noopener noreferrer">Read the RAM budget contract
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <blockquote class="jingle glass reveal">
+        <p class="jingle-it">“Basta un OS leggero per far costare il PC di meno.”</p>
+        <p class="jingle-en">“A light OS makes the PC cost less.”</p>
+        <footer class="jingle-song">
+          <em>Non serve un processore da tremila euro,<br>
+          basta un sistema leggero ed è questo il vero!<br>
+          Meno RAM, più spazio, più Euro in tasca:<br>
+          Revoluxion OS: leggero, veloce, non ti impaccia!</em>
+        </footer>
+      </blockquote>
+    </section>
+
+    <!-- ═══════════ design ═══════════ -->
+    <section class="panel" id="design">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Liquid Glass</p>
+        <h2 class="section-title">A design language,<br><span class="grad-text">not a theme.</span></h2>
+        <p class="section-sub">Every surface is glass: blur, saturation and a sheen that follows your pointer.
+          Every motion runs on spring curves tokenized across the entire system —
+          so windows, dock, launcher and notifications all move <em>together</em>.</p>
+      </div>
+
+      <div class="duo">
+        <figure class="shot reveal" data-shot>
+          <div class="shot-frame">
+            <img src="screens/control-center.png" alt="The Revoluxion OS control center with quick settings in glass" loading="lazy" onerror="this.closest('.shot,.feature').classList.add('is-empty');this.remove()">
+            <div class="shot-empty" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7.5h3l1.5-2h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+              <span>Drop at <code>screens/control-center.png</code></span>
+            </div>
+          </div>
+          <figcaption>Control Center — quick settings, notifications, one glass panel.</figcaption>
+        </figure>
+
+        <figure class="shot reveal" data-shot>
+          <div class="shot-frame">
+            <img src="screens/windows.png" alt="Floating windows with liquid glass chrome, dragging mid-animation" loading="lazy" onerror="this.closest('.shot,.feature').classList.add('is-empty');this.remove()">
+            <div class="shot-empty" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7.5h3l1.5-2h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+              <span>Drop at <code>screens/windows.png</code></span>
+            </div>
+          </div>
+          <figcaption>Spring-physics window chrome — drag, snap, maximize, all at 60 fps.</figcaption>
+        </figure>
+      </div>
+
+      <div class="token-strip glass reveal" aria-label="Design tokens">
+        <div class="token"><span class="token-chip" style="background:#7c9cff"></span><code>--rl-accent</code></div>
+        <div class="token"><span class="token-chip" style="background:#a5b9ff"></span><code>--rl-accent-hi</code></div>
+        <div class="token"><span class="token-chip" style="background:#4ade80"></span><code>--rl-good</code></div>
+        <div class="token"><span class="token-chip" style="background:#fbbf24"></span><code>--rl-warn</code></div>
+        <div class="token"><span class="token-chip" style="background:#fb7185"></span><code>--rl-bad</code></div>
+        <div class="token"><span class="token-chip token-chip--glass"></span><code>blur 32px · saturate 1.6</code></div>
+        <div class="token"><code>ease-spring · dur-3 (380ms)</code></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ features ═══════════ -->
+    <section class="panel" id="features">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Out of the box</p>
+        <h2 class="section-title">Everything you need.<br><span class="grad-text">Nothing you don't.</span></h2>
+        <p class="section-sub">A complete desktop on first boot — browse, write, code and talk to Gemini,
+          without installing a single thing.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature glass reveal">
+          <div class="shot-frame shot-frame--card">
+            <img src="screens/desktop.png" alt="rlshell desktop with dock magnification" loading="lazy" onerror="this.closest('.shot,.feature').classList.add('is-empty');this.remove()">
+            <div class="shot-empty" aria-hidden="true"><span><code>screens/desktop.png</code></span></div>
+          </div>
+          <h3 class="feature-title">The rlshell desktop</h3>
+          <p class="feature-text">Dock with magnification, fuzzy launcher (Super / Ctrl+Space), control center,
+            notifications, window management — hand-written, no framework, no Electron.</p>
+        </article>
+
+        <article class="feature glass reveal">
+          <div class="shot-frame shot-frame--card">
+            <img src="screens/waterfox.png" alt="Waterfox running inside an rlshell glass window" loading="lazy" onerror="this.closest('.shot,.feature').classList.add('is-empty');this.remove()">
+            <div class="shot-empty" aria-hidden="true"><span><code>screens/waterfox.png</code></span></div>
+          </div>
+          <h3 class="feature-title">Waterfox, tuned</h3>
+          <p class="feature-text">Pinned Waterfox 6.7.9 from the official CDN, with a profile preset built for
+            the RAM budget: dark glass UI, cached sessions, sane tab limits.</p>
+        </article>
+
+        <article class="feature glass reveal">
+          <div class="shot-frame shot-frame--card">
+            <img src="screens/gemini.png" alt="Gemini assistant panel sliding over the desktop" loading="lazy" onerror="this.closest('.shot,.feature').classList.add('is-empty');this.remove()">
+            <div class="shot-empty" aria-hidden="true"><span><code>screens/gemini.png</code></span></div>
+          </div>
+          <h3 class="feature-title">Gemini, integrated</h3>
+          <p class="feature-text">The assistant lives in a glass side panel, not a separate app. Your API key
+            stays in the system keyring; the daemon is a plain HTTP client (~25 MB).</p>
+        </article>
+
+        <article class="feature glass reveal">
+          <div class="shot-frame shot-frame--card">
+            <img src="screens/apps.png" alt="Files, Terminal and Editor apps side by side" loading="lazy" onerror="this.closest('.shot,.feature').classList.add('is-empty');this.remove()">
+            <div class="shot-empty" aria-hidden="true"><span><code>screens/apps.png</code></span></div>
+          </div>
+          <h3 class="feature-title">Built-in apps</h3>
+          <p class="feature-text">Files, Terminal, Editor, Settings and Memory Monitor — all part of the shell,
+            all glass, all instant because they're already loaded.</p>
+        </article>
+
+        <article class="feature glass reveal">
+          <div class="shot-frame shot-frame--card">
+            <img src="screens/launcher.png" alt="The fuzzy launcher searching through apps" loading="lazy" onerror="this.closest('.shot,.feature').classList.add('is-empty');this.remove()">
+            <div class="shot-empty" aria-hidden="true"><span><code>screens/launcher.png</code></span></div>
+          </div>
+          <h3 class="feature-title">Instant launcher</h3>
+          <p class="feature-text">One keybind, fuzzy search over apps, files and actions. Opens in under
+            100 ms because nothing is spawning a browser engine to draw it.</p>
+        </article>
+
+        <article class="feature glass reveal">
+          <div class="shot-frame shot-frame--card">
+            <img src="screens/welcome.png" alt="The welcome experience shown on first boot" loading="lazy" onerror="this.closest('.shot,.feature').classList.add('is-empty');this.remove()">
+            <div class="shot-empty" aria-hidden="true"><span><code>screens/welcome.png</code></span></div>
+          </div>
+          <h3 class="feature-title">Welcome experience</h3>
+          <p class="feature-text">First boot greets you with the motto, the jingle and three choices:
+            try live, install, or read the docs. Everything in English, everything documented.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══════════ requirements ═══════════ -->
+    <section class="panel" id="requirements">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Will it run on my PC?</p>
+        <h2 class="section-title">Requirements,<br><span class="grad-text">in full.</span></h2>
+        <p class="section-sub">Short answer: if the machine boots a 64-bit Linux kernel from the last
+          18&nbsp;years, it runs Revoluxion OS. Here is the complete table —
+          processors, architectures, RAM and disk for every profile.</p>
+      </div>
+
+      <div class="table-wrap glass reveal">
+        <table class="req-table">
+          <caption class="sr-only">Revoluxion OS hardware requirements by profile</caption>
+          <thead>
+            <tr>
+              <th scope="col">Profile</th>
+              <th scope="col">Processors (examples)</th>
+              <th scope="col">Architecture</th>
+              <th scope="col">RAM min.</th>
+              <th scope="col">RAM recommended</th>
+              <th scope="col">Disk min.</th>
+              <th scope="col">Experience</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="tier tier--min">Bare minimum</span></th>
+              <td>Intel Core&nbsp;2 Duo, AMD Athlon&nbsp;64&nbsp;X2, Intel Atom&nbsp;N-series <span class="dim">(2006+)</span></td>
+              <td><code>x86_64</code></td>
+              <td><strong>2 GB</strong></td>
+              <td>4 GB</td>
+              <td>8 GB</td>
+              <td>Full desktop + Waterfox with ~4 tabs</td>
+            </tr>
+            <tr class="is-recommended">
+              <th scope="row"><span class="tier tier--rec">Recommended</span></th>
+              <td>Intel Core&nbsp;i3 (4th gen+), AMD Ryzen&nbsp;3, FX-6300 <span class="dim">(2013+)</span></td>
+              <td><code>x86_64</code></td>
+              <td><strong>4 GB</strong></td>
+              <td>8 GB</td>
+              <td>16 GB</td>
+              <td>Everything: all apps, Gemini, many tabs</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="tier">Power user</span></th>
+              <td>Intel Core&nbsp;i5/i7 (8th gen+), AMD Ryzen&nbsp;5/7</td>
+              <td><code>x86_64</code></td>
+              <td><strong>8 GB</strong></td>
+              <td>16 GB</td>
+              <td>24 GB</td>
+              <td>Heavy multitasking, dev workflows, VM host</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="tier">Single-board PC</span></th>
+              <td>Raspberry&nbsp;Pi&nbsp;4/5 (BCM2711/BCM2712), RK3588 boards</td>
+              <td><code>arm64</code></td>
+              <td><strong>4 GB</strong></td>
+              <td>8 GB</td>
+              <td>16 GB <span class="dim">(SD ≥32&nbsp;GB A2 recommended)</span></td>
+              <td>Desktop + browsing <span class="pill pill--soon">planned</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="tier">Legacy 32-bit</span></th>
+              <td>Pentium&nbsp;M, Core&nbsp;2 Duo 32-bit only, old netbooks</td>
+              <td><code>i386</code></td>
+              <td><strong>2 GB</strong></td>
+              <td>4 GB</td>
+              <td>8 GB</td>
+              <td>Basic desktop <span class="pill pill--exp">ISO on request</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="tier">Legacy ARM</span></th>
+              <td>ARMv7 boards: Raspberry&nbsp;Pi&nbsp;2/3, older SoCs</td>
+              <td><code>armhf</code></td>
+              <td><strong>2 GB</strong></td>
+              <td>4 GB</td>
+              <td>8 GB</td>
+              <td>Basic desktop <span class="pill pill--soon">planned</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="req-notes reveal">
+        <div class="note glass">
+          <h3 class="note-title">GPU</h3>
+          <p>Any GPU with KMS — Intel, AMD or NVIDIA via Nouveau. <strong>No proprietary driver needed.</strong>
+            Intel integrated graphics up to 2012 get a dedicated low-GPU path (software damage tracking).</p>
+        </div>
+        <div class="note glass">
+          <h3 class="note-title">Boot &amp; firmware</h3>
+          <p>UEFI and Legacy BIOS. Debian-signed kernel with shim for Secure Boot
+            <span class="dim">(not yet verified on all hardware)</span>. 64-bit CPU with SSE2 is the only hard floor.</p>
+        </div>
+        <div class="note glass">
+          <h3 class="note-title">Live first, install later</h3>
+          <p>The ISO runs entirely from RAM or USB without touching your disk —
+            try it before committing. Install needs the minimum disk above plus room for your files.</p>
+        </div>
+        <div class="note glass">
+          <h3 class="note-title">Virtual machines</h3>
+          <p>Runs in QEMU, VirtualBox, VMware and UTM: any x86_64 VM with <strong>2 GB RAM</strong> and
+            10 GB disk. CI builds and tests every release in QEMU automatically.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap glass reveal">
+        <h3 class="table-title">Architectures &amp; status</h3>
+        <table class="req-table req-table--arch">
+          <thead>
+            <tr>
+              <th scope="col">Architecture</th>
+              <th scope="col">Status</th>
+              <th scope="col">ISO</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>amd64</code> · x86_64</th>
+              <td><span class="pill pill--ok">released</span></td>
+              <td><a href="https://github.com/Informatibotweb/revoluxion-os/releases/download/v0.9.0/revoluxion-os-0.9.0-amd64.iso" target="_blank" rel="noopener noreferrer">revoluxion-os-0.9.0-amd64.iso</a></td>
+              <td>Primary target — every PC since 2006</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>i386</code> · x86 32-bit</th>
+              <td><span class="pill pill--exp">experimental</span></td>
+              <td class="dim">package lists ready — ISO on request</td>
+              <td>For pre-2006 32-bit-only machines</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>arm64</code> · AArch64</th>
+              <td><span class="pill pill--soon">planned</span></td>
+              <td class="dim">roadmap</td>
+              <td>Raspberry Pi 4/5, ARM servers, Apple silicon VMs</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>armhf</code> · ARMv7</th>
+              <td><span class="pill pill--soon">planned</span></td>
+              <td class="dim">roadmap</td>
+              <td>Older single-board computers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══════════ download ═══════════ -->
+    <section class="panel download" id="download">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>v0.9.0 · “preview”</p>
+        <h2 class="section-title">Get <span class="grad-text">Revoluxion OS.</span></h2>
+        <p class="section-sub">One file, one checksum, zero accounts. Write it to a USB stick and boot —
+          your hard drive is never touched until you say so.</p>
+      </div>
+
+      <div class="dl-grid">
+        <div class="dl-card glass-deep reveal">
+          <div class="dl-head">
+            <span class="dl-arch">amd64</span>
+            <span class="dl-size">703 MB</span>
+          </div>
+          <h3 class="dl-name">revoluxion-os-0.9.0-amd64.iso</h3>
+          <p class="dl-meta">Debian stable · Linux 6.12 LTS · Waterfox 6.7.9 · GPL-3.0</p>
+          <div class="dl-actions">
+            <a class="btn btn--accent" href="https://github.com/Informatibotweb/revoluxion-os/releases/download/v0.9.0/revoluxion-os-0.9.0-amd64.iso" target="_blank" rel="noopener noreferrer">
+              <span class="btn-label">Download ISO</span>
+            </a>
+            <a class="btn btn--glass" href="https://github.com/Informatibotweb/revoluxion-os/releases/download/v0.9.0/revoluxion-os-0.9.0-amd64.iso.sha256" target="_blank" rel="noopener noreferrer">
+              <span class="btn-label">sha256</span>
+            </a>
+            <a class="btn btn--glass" href="https://github.com/Informatibotweb/revoluxion-os/releases/tag/v0.9.0" target="_blank" rel="noopener noreferrer">
+              <span class="btn-label">All releases</span>
+            </a>
+          </div>
+          <pre class="dl-verify"><code># verify before writing (macOS / Linux)
+shasum -a 256 -c revoluxion-os-0.9.0-amd64.iso.sha256
+
+# write to USB (Linux) — replace sdX with your stick
+sudo dd if=revoluxion-os-0.9.0-amd64.iso of=/dev/sdX bs=4M status=progress</code></pre>
+        </div>
+
+        <div class="dl-side reveal">
+          <a class="link-card glass" href="https://github.com/Informatibotweb/revoluxion-os" target="_blank" rel="noopener noreferrer">
+            <h3>GitHub repository</h3>
+            <p>Source, build pipeline, docs, issue templates — everything.</p>
+            <span class="link-arrow">github.com/Informatibotweb/revoluxion-os</span>
+          </a>
+          <a class="link-card glass" href="https://github.com/Informatibotweb/revoluxion-os/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">
+            <h3>Roadmap</h3>
+            <p>rlwm Wayland compositor, Gemini daemon, arm64, v1.0 “Lumen”.</p>
+            <span class="link-arrow">docs/roadmap.md</span>
+          </a>
+          <a class="link-card glass" href="https://github.com/Informatibotweb/revoluxion-os/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+            <h3>Contribute</h3>
+            <p>English-only docs, design tokens, RAM contract — fork-friendly by design.</p>
+            <span class="link-arrow">CONTRIBUTING.md</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════ footer ═══════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3c6 7 10 11.5 10 16.6C26 24.7 21.5 29 16 29S6 24.7 6 19.6C6 14.5 10 10 16 3z" fill="url(#drop)"/>
+        </svg>
+        <div>
+          <strong>Revoluxion OS</strong>
+          <p>“Basta un OS leggero per far costare il PC di meno.”</p>
+        </div>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <div class="footer-col">
+          <h4>Project</h4>
+          <a href="https://github.com/Informatibotweb/revoluxion-os" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a href="https://github.com/Informatibotweb/revoluxion-os/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/Informatibotweb/revoluxion-os/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+          <a href="https://github.com/Informatibotweb/revoluxion-os/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a>
+        </div>
+        <div class="footer-col">
+          <h4>Docs</h4>
+          <a href="https://github.com/Informatibotweb/revoluxion-os/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
+          <a href="https://github.com/Informatibotweb/revoluxion-os/blob/main/docs/ram-budget.md" target="_blank" rel="noopener noreferrer">RAM budget</a>
+          <a href="https://github.com/Informatibotweb/revoluxion-os/blob/main/docs/design-system.md" target="_blank" rel="noopener noreferrer">Design system</a>
+          <a href="https://github.com/Informatibotweb/revoluxion-os/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a>
+        </div>
+        <div class="footer-col">
+          <h4>Download</h4>
+          <a href="https://github.com/Informatibotweb/revoluxion-os/releases/download/v0.9.0/revoluxion-os-0.9.0-amd64.iso" target="_blank" rel="noopener noreferrer">ISO · amd64 · 703 MB</a>
+          <a href="https://github.com/Informatibotweb/revoluxion-os/releases/download/v0.9.0/revoluxion-os-0.9.0-amd64.iso.sha256" target="_blank" rel="noopener noreferrer">sha256 checksum</a>
+          <a href="https://github.com/Informatibotweb/revoluxion-os/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 license</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <p>Revoluxion OS is free software under the GNU General Public License v3.0. Debian and the Debian logo are trademarks of Software in the Public Interest, Inc. Waterfox is a trademark of Alex Kosarev. Gemini is a trademark of Google LLC. All other trademarks belong to their respective owners.</p>
+      <p>© 2026 Revoluxion OS contributors · Made with love, and very little RAM.</p>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>
