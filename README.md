@@ -14,7 +14,7 @@
 
 ---
 
-## "A light OS makes the PC cost less."**
+## "A light OS makes the PC cost less."
 
 ---
 
