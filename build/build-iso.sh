@@ -112,8 +112,36 @@ set -e
 mkdir -p /usr/lib/syslinux
 ln -sfn /usr/lib/ISOLINUX/isolinux.bin /usr/lib/syslinux/isolinux.bin
 ln -sfn /usr/lib/syslinux/modules/bios/vesamenu.c32 /usr/lib/syslinux/vesamenu.c32
-# live-build's splash step calls `rsvg`; Debian ships it as rsvg-convert
-ln -sfn /usr/bin/rsvg-convert /usr/local/bin/rsvg
+# live-build calls the legacy `rsvg [opts] in.svg out.png` syntax;
+# Debian's rsvg-convert wants `-o out.png in.svg`. Shim it.
+cat > /usr/local/bin/rsvg <<'RSVG'
+#!/bin/sh
+set -e
+N=$#
+if [ "$N" -lt 2 ]; then
+  exec /usr/bin/rsvg-convert "$@"
+fi
+eval "OUT=\${$N}"; N=$((N-1))
+eval "IN=\${$N}"; N=$((N-1))
+OPTS=""
+i=1
+while [ "$i" -le "$N" ]; do
+  eval "A=\${$i}"
+  OPTS="${OPTS}${A}
+"
+  i=$((i+1))
+done
+set --
+oldifs=$IFS
+IFS='
+'
+for A in $OPTS; do
+  set -- "$@" "$A"
+done
+IFS=$oldifs
+exec /usr/bin/rsvg-convert "$@" -o "$OUT" "$IN"
+RSVG
+chmod +x /usr/local/bin/rsvg
 exit 0
 EHOOK
 chmod +x "$BUILD_DIR/config/hooks/revoluxion-syslinux-compat.chroot_early"
