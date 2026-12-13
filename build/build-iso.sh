@@ -52,7 +52,7 @@ lb config \
   --firmware-binary false \
   --firmware-chroot false \
   --memtest false \
-  --security true \
+  --security false \
   --ignore-system-defaults \
   --initramfs live-boot \
   --initsystem systemd \
@@ -85,6 +85,18 @@ cp -r "$ROOT/shell" "$BUILD_DIR/config/includes.chroot/usr/share/revoluxion/shel
 
 # build hook: brand the image + install rlshell desktop entry
 mkdir -p "$BUILD_DIR/config/hooks"
+
+# security suite: Ubuntu's live-build writes the obsolete "${dist}/updates"
+# layout (removed from Debian); --security false drops it, this early hook
+# (runs between apt sources setup and package install) adds the modern one.
+cat > "$BUILD_DIR/config/hooks/revoluxion-security.chroot_early" <<'EHOOK'
+#!/bin/sh
+set -e
+echo "deb http://security.debian.org/debian-security stable-security main" > /etc/apt/sources.list.d/revoluxion-security.list
+exit 0
+EHOOK
+chmod +x "$BUILD_DIR/config/hooks/revoluxion-security.chroot_early"
+
 cat > "$BUILD_DIR/config/hooks/revoluxion-branding.chroot" <<HOOK
 #!/bin/sh
 set -e
