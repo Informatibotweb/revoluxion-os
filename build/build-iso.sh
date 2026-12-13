@@ -205,6 +205,20 @@ cat > /etc/motd <<'EOF'
   "Basta un OS leggero per far costare il PC di meno."
 
 EOF
+
+# Boot straight into the desktop. The image ships no xinit/startx, so
+# lightdm is the only way to reach the GUI: pin the default target, pull
+# the DM into it (its postinst may not enable it in a chroot) and make
+# rlshell — not the openbox fallback — the session autologin starts.
+mkdir -p /etc/systemd/system /etc/systemd/system/graphical.target.wants
+ln -sfn /lib/systemd/system/graphical.target /etc/systemd/system/default.target
+ln -sfn /lib/systemd/system/lightdm.service /etc/systemd/system/display-manager.service
+ln -sfn /lib/systemd/system/lightdm.service /etc/systemd/system/graphical.target.wants/lightdm.service
+mkdir -p /etc/lightdm/lightdm.conf.d
+cat > /etc/lightdm/lightdm.conf.d/10-revoluxion.conf <<'LDM'
+[Seat:*]
+user-session=revoluxion
+LDM
 exit 0
 HOOK
 chmod +x "$BUILD_DIR/config/hooks/revoluxion-branding.chroot"

@@ -19,6 +19,8 @@
 - [x] `build/build-iso.sh` on Debian live-build
 - [x] Minimal package lists (i386 + amd64)
 - [x] Design patches for greeter + TTY
+- [x] Hybrid boot: legacy BIOS **and** UEFI (El Torito EFI image +
+      `isohybrid --uefi`), gated by `build/verify-iso-boot.py`
 
 ## Phase 3 — rlwm compositor (Q1)
 - [ ] Wayland compositor in C (wlroots-based)
