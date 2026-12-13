@@ -33,7 +33,7 @@
 - [ ] `check-ram.sh` CI gate
 
 ## Phase 5 — Launch (Q3)
-- [ ] Presentation site (lunariaos.com-inspired) — *awaiting go-ahead*
+- [x] Presentation site (lunariaos.com-inspired) — Liquid Glass, requirements table, screenshot containers → GitHub Pages
 - [ ] Public announcement, mirrors, first testers
 - [ ] Localization sprint (IT, EN, DE, ES, FR, PT, JA, ZH)
 
