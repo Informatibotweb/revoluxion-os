@@ -66,7 +66,17 @@ grub-mkstandalone -O x86_64-efi -o "$WORK/BOOTX64.EFI" \
 echo "→ building efi.img (FAT16, 8 MB)…"
 EFI_IMG="$PWD/binary/efi.img"
 rm -f "$EFI_IMG"
-mkfs.vfat -C -F 16 "$EFI_IMG" 8192 >/dev/null
+# FAT16 at 8 MiB needs 4-sector clusters, which leaves ~4083 clusters —
+# below dosfstools' MIN_CLUST_16 (4087), so mkfs.fat dies with "too small
+# or a too large filesystem". 512-byte clusters (-s 1) put us at ~16 200
+# clusters, comfortably inside the FAT16 window, with ~8 MiB of data
+# area for the ~4 MiB grub image. Fall back to auto-typed FAT if a
+# mkfs.fat build ever disagrees.
+if ! mkfs.vfat -C -F 16 -s 1 "$EFI_IMG" 8192; then
+  echo "! FAT16 refused — retrying with mkfs.fat's automatic FAT type"
+  rm -f "$EFI_IMG"
+  mkfs.vfat -C 8192 "$EFI_IMG"
+fi
 
 mmd  -i "$EFI_IMG" ::/EFI
 mmd  -i "$EFI_IMG" ::/EFI/BOOT
