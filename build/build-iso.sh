@@ -53,6 +53,8 @@ lb config \
   --firmware-chroot false \
   --memtest false \
   --security true \
+  --ignore-system-defaults \
+  --linux-packages linux-image \
   --mirror-bootstrap http://deb.debian.org/debian/ \
   --mirror-chroot http://deb.debian.org/debian/ \
   --mirror-binary http://deb.debian.org/debian/ \
