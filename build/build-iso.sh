@@ -34,6 +34,21 @@ command -v lb >/dev/null || {
 }
 command -v isohybrid >/dev/null || apt-get install -y -qq syslinux-utils
 
+# UEFI boot image (build/efi/make-efi-image.sh runs as a binary hook):
+# grub-mkstandalone links a self-contained BOOTX64.EFI, mkfs.vfat/mtools
+# pack it into binary/efi.img — the El Torito EFI entry of the ISO.
+if [[ "$ARCH" == "amd64" ]]; then
+  EFI_DEPS=()
+  command -v grub-mkstandalone >/dev/null || EFI_DEPS+=(grub-common)
+  [[ -d /usr/lib/grub/x86_64-efi ]]        || EFI_DEPS+=(grub-efi-amd64-bin)
+  command -v mkfs.vfat           >/dev/null || EFI_DEPS+=(dosfstools)
+  command -v mcopy               >/dev/null || EFI_DEPS+=(mtools)
+  if ((${#EFI_DEPS[@]})); then
+    echo "→ installing UEFI build deps: ${EFI_DEPS[*]}"
+    apt-get update -qq && apt-get install -y -qq "${EFI_DEPS[@]}"
+  fi
+fi
+
 # workaround: live-build's binary stage mishandles multi-kernel chroots
 # (security upgrades add a second kernel; its mv of vmlinuz then fails).
 # Keeps only the newest kernel — see build/patch-live-build.sh.
@@ -75,6 +90,19 @@ lb config \
   --parent-mirror-binary http://deb.debian.org/debian/ \
   --parent-mirror-chroot-security http://security.debian.org/debian-security/ \
   --parent-mirror-binary-security http://security.debian.org/debian-security/
+
+# UEFI support (see build/efi/make-efi-image.sh):
+#  · -eltorito-alt-boot -e efi.img  → second El Torito entry, platform 0xEF,
+#    which is what UEFI firmware reads from a CD/ISO
+#  · isohybrid --uefi              → MBR partition pointing at the same FAT
+#    image, so a USB written in DD mode boots on UEFI-only machines
+# These override the empty defaults written by lb config above.
+cat >> "$BUILD_DIR/config/common" <<'ECFG'
+
+# Revoluxion: UEFI boot (added by build/build-iso.sh)
+GENISOIMAGE_OPTIONS_EXTRA="-eltorito-alt-boot -e efi.img -no-emul-boot"
+ISOHYBRID_OPTIONS="--uefi"
+ECFG
 
 # package sets
 cp "$ROOT/build/package-lists/"*.list.chroot "$BUILD_DIR/config/package-lists/" 2>/dev/null || true
@@ -236,6 +264,12 @@ exit 0
 HOOK
 chmod +x "$BUILD_DIR/config/hooks/revoluxion-kernel-cleanup.chroot"
 
+# UEFI boot: builds binary/efi.img (El Torito EFI image) + binary/EFI/.
+# Runs between lb binary_hooks and lb binary_iso, i.e. right before
+# genisoimage needs efi.img and isohybrid needs the EFI catalog entry.
+cp "$ROOT/build/efi/make-efi-image.sh" "$BUILD_DIR/config/hooks/revoluxion-efi.binary"
+chmod +x "$BUILD_DIR/config/hooks/revoluxion-efi.binary"
+
 # ensure the session script is executable in the image
 chmod +x "$BUILD_DIR/config/includes.chroot/usr/local/bin/rlshell" 2>/dev/null || true
 
@@ -256,6 +290,15 @@ if command -v sha256sum >/dev/null; then
   ( cd "$ISO_DIR" && sha256sum "$(basename "$OUT")" > "$(basename "$OUT").sha256" )
 else
   ( cd "$ISO_DIR" && shasum -a 256 "$(basename "$OUT")" > "$(basename "$OUT").sha256" )
+fi
+
+# ── 6. bootability check (BIOS + UEFI, no booting required) ─────
+# Fails the build if the image would strand a machine in a UEFI shell —
+# the exact failure mode of the first public ISO.
+if command -v python3 >/dev/null 2>&1; then
+  python3 "$ROOT/build/verify-iso-boot.py" "$OUT"
+else
+  echo "! python3 unavailable — skipped the bootability check"
 fi
 
 echo "═══ done ═══"

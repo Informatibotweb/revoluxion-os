@@ -383,8 +383,10 @@
         </div>
         <div class="note glass">
           <h3 class="note-title">Boot &amp; firmware</h3>
-          <p>UEFI and Legacy BIOS. Debian-signed kernel with shim for Secure Boot
-            <span class="dim">(not yet verified on all hardware)</span>. 64-bit CPU with SSE2 is the only hard floor.</p>
+          <p>One hybrid ISO boots <strong>UEFI and Legacy BIOS</strong> alike — optical drive, VM or a USB
+            stick written in DD mode. <span class="dim">Secure Boot is not enabled yet (planned):
+            Debian's signed kernel is in, the bootloader still needs signing.</span>
+            64-bit CPU with SSE2 is the only hard floor.</p>
         </div>
         <div class="note glass">
           <h3 class="note-title">Live first, install later</h3>

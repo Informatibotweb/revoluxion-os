@@ -13,3 +13,7 @@ node_modules/
 # local env
 .env
 *.local
+
+# python tooling (build/verify-iso-boot.py)
+__pycache__/
+*.pyc
