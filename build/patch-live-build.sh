@@ -31,3 +31,12 @@ if [ -f "$SYS" ] && ! grep -q 'sort -u | head' "$SYS"; then
   sed -i 's#done | sort -u)"#done | sort -u | head -n1)"#' "$SYS"
   echo "✓ live-build kernel version list flattened"
 fi
+
+# The splash step then runs `cpio -i < ${_TARGET}/bootlogo`, but the
+# live-build theme ships no bootlogo (that was a gfxboot/Ubuntu thing)
+# and the redirect kills the build under set -e. Tolerate the missing
+# archive; the block re-creates it right after.
+if [ -f "$SYS" ] && ! grep -q 'bootlogo 2>/dev/null' "$SYS"; then
+  sed -i 's#(cd "$tmpdir" && cpio -i) < ${_TARGET}/bootlogo#(cd "$tmpdir" \&\& cpio -i) < ${_TARGET}/bootlogo 2>/dev/null || true#' "$SYS"
+  echo "✓ live-build bootlogo step made tolerant"
+fi

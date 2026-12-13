@@ -24,6 +24,7 @@ less
 curl
 bzip2
 isolinux
+librsvg2-bin
 ca-certificates
 zram-tools
 fonts-dejavu-core

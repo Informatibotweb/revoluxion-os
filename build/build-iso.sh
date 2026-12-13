@@ -112,6 +112,8 @@ set -e
 mkdir -p /usr/lib/syslinux
 ln -sfn /usr/lib/ISOLINUX/isolinux.bin /usr/lib/syslinux/isolinux.bin
 ln -sfn /usr/lib/syslinux/modules/bios/vesamenu.c32 /usr/lib/syslinux/vesamenu.c32
+# live-build's splash step calls `rsvg`; Debian ships it as rsvg-convert
+ln -sfn /usr/bin/rsvg-convert /usr/local/bin/rsvg
 exit 0
 EHOOK
 chmod +x "$BUILD_DIR/config/hooks/revoluxion-syslinux-compat.chroot_early"
