@@ -127,9 +127,9 @@ set -e
 WF_VERSION="6.7.9"
 WF_URL="https://cdn.waterfox.com/waterfox/releases/${WF_VERSION}/Linux_x86_64/waterfox-${WF_VERSION}.tar.bz2"
 echo "→ installing Waterfox ${WF_VERSION}…"
-if curl -fsSL --retry 3 -o /tmp/waterfox.tar.bz2 "$WF_URL"; then
-  mkdir -p /opt/waterfox
-  tar -xjf /tmp/waterfox.tar.bz2 -C /opt/waterfox --strip-components=1
+if curl -fsSL --retry 3 -o /tmp/waterfox.tar.bz2 "$WF_URL" && \
+   mkdir -p /opt/waterfox && \
+   tar -xjf /tmp/waterfox.tar.bz2 -C /opt/waterfox --strip-components=1; then
   rm -f /tmp/waterfox.tar.bz2
   ln -sf /opt/waterfox/waterfox /usr/local/bin/waterfox
   cat > /usr/share/applications/waterfox.desktop <<EOF
@@ -142,7 +142,9 @@ Categories=Network;WebBrowser;
 EOF
   echo "✓ Waterfox installed"
 else
-  echo "! Waterfox download failed — firefox-esr remains the shell host"
+  rm -f /tmp/waterfox.tar.bz2
+  rm -rf /opt/waterfox
+  echo "! Waterfox install failed — firefox-esr remains the shell host"
 fi
 exit 0
 HOOK

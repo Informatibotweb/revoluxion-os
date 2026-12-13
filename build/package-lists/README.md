@@ -13,7 +13,7 @@ per line, no comments inside the list (live-build compatibility), documented her
 | Session | `lightdm`, `openbox`, `xterm` | display manager + fallback WM |
 | Shell host | `firefox-esr` | guaranteed rlshell host; **Waterfox** is installed by the `revoluxion-waterfox` chroot hook (official CDN, ~90 MB) |
 | Audio/net | `pipewire*`, `wireplumber`, `network-manager`, `bluez` | thin, modern, no PulseAudio legacy |
-| Utils | `sudo`, `curl`, `zram-tools`, fonts, `locales` | essentials only |
+| Utils | `sudo`, `curl`, `bzip2`, `zram-tools`, fonts, `locales` | essentials only (`bzip2` = Waterfox tarball extraction) |
 
 ## What is deliberately NOT in
 
