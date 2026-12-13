@@ -30,8 +30,9 @@ fi
 
 command -v lb >/dev/null || {
   echo "→ installing live-build…"
-  apt-get update -qq && apt-get install -y -qq live-build debootstrap curl
+  apt-get update -qq && apt-get install -y -qq live-build debootstrap curl syslinux-utils
 }
+command -v isohybrid >/dev/null || apt-get install -y -qq syslinux-utils
 
 # workaround: live-build's binary stage mishandles multi-kernel chroots
 # (security upgrades add a second kernel; its mv of vmlinuz then fails).

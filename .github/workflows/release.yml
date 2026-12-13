@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install live-build
-        run: sudo apt-get update && sudo apt-get install -y live-build debootstrap debian-archive-keyring
+        run: sudo apt-get update && sudo apt-get install -y live-build debootstrap debian-archive-keyring syslinux-utils
 
       - name: Build ISO
         run: sudo ./build/build-iso.sh --arch ${{ github.event.inputs.arch || 'amd64' }}
