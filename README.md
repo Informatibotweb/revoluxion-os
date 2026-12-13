@@ -14,20 +14,9 @@
 
 ---
 
-## The motto
-
 > **"A light OS makes the PC cost less."**
 
-Italian:
-
 > **"Basta un OS leggero per far costare il PC di meno."**
-
-The jingle:
-
-> *Non serve un processore da tremila euro,*  
-> *basta un sistema leggero ed è questo il vero!*  
-> *Meno RAM, più spazio, più Euro in tasca:*  
-> *Revoluxion OS: leggero, veloce, non ti impaccia!*
 
 ---
 
