@@ -97,6 +97,20 @@ exit 0
 EHOOK
 chmod +x "$BUILD_DIR/config/hooks/revoluxion-security.chroot_early"
 
+# syslinux theme compat: live-build's built-in theme (from 2012) symlinks
+# /usr/lib/syslinux/{isolinux.bin,vesamenu.c32}; Debian moved them to
+# /usr/lib/ISOLINUX/ and /usr/lib/syslinux/modules/bios/. Provide the old
+# paths as symlinks so the theme copy (cp -aL) can dereference them.
+cat > "$BUILD_DIR/config/hooks/revoluxion-syslinux-compat.chroot_early" <<'EHOOK'
+#!/bin/sh
+set -e
+mkdir -p /usr/lib/syslinux
+ln -sfn /usr/lib/ISOLINUX/isolinux.bin /usr/lib/syslinux/isolinux.bin
+ln -sfn /usr/lib/syslinux/modules/bios/vesamenu.c32 /usr/lib/syslinux/vesamenu.c32
+exit 0
+EHOOK
+chmod +x "$BUILD_DIR/config/hooks/revoluxion-syslinux-compat.chroot_early"
+
 cat > "$BUILD_DIR/config/hooks/revoluxion-branding.chroot" <<HOOK
 #!/bin/sh
 set -e

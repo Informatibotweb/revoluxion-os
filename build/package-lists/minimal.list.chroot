@@ -23,6 +23,7 @@ sudo
 less
 curl
 bzip2
+isolinux
 ca-certificates
 zram-tools
 fonts-dejavu-core

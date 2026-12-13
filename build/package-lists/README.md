@@ -13,7 +13,7 @@ per line, no comments inside the list (live-build compatibility), documented her
 | Session | `lightdm`, `openbox`, `xterm` | display manager + fallback WM |
 | Shell host | `firefox-esr` | guaranteed rlshell host; **Waterfox** is installed by the `revoluxion-waterfox` chroot hook (official CDN, ~90 MB) |
 | Audio/net | `pipewire*`, `wireplumber`, `network-manager`, `bluez` | thin, modern, no PulseAudio legacy |
-| Utils | `sudo`, `curl`, `bzip2`, `zram-tools`, fonts, `locales` | essentials only (`bzip2` = Waterfox tarball extraction) |
+| Utils | `sudo`, `curl`, `bzip2`, `isolinux`, `zram-tools`, fonts, `locales` | essentials only (`bzip2` = Waterfox tarball; `isolinux` = `/usr/lib/ISOLINUX/isolinux.bin` target for the live-build theme symlinks) |
 
 ## What is deliberately NOT in
 
