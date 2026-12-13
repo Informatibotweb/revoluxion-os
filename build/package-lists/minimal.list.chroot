@@ -1,42 +1,24 @@
-# Revoluxion OS — minimal package set (real Debian packages only).
-# The whole point is what is NOT here: no GNOME, no KDE, no Electron,
-# no LibreOffice, no games. Desktop = lightdm + openbox + rlshell.
-
-# ── live system essentials ──
 live-boot
 live-config
 systemd
 systemd-sysv
 dbus
 dbus-x11
-
-# ── kernel (single flavour, no debug symbols) ──
 linux-image-amd64
-
-# ── graphics: Xorg only, no 3D stack bloat ──
 xserver-xorg-core
 xserver-xorg-input-libinput
 xserver-xorg-video-all
 x11-xserver-utils
 xauth
-
-# ── session: display manager + lightweight WM as fallback ──
 lightdm
 openbox
 xterm
-
-# ── the shell host: Waterfox is installed by hook (revoluxion-waterfox);
-#    firefox-esr is the guaranteed fallback so the ISO always boots to rlshell ──
 firefox-esr
-
-# ── audio / network / bluetooth (thin) ──
 pipewire
 pipewire-pulse
 wireplumber
 network-manager
 bluez
-
-# ── utilities ──
 sudo
 less
 curl

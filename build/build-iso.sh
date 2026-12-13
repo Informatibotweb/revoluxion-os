@@ -52,8 +52,7 @@ lb config \
   --firmware-binary false \
   --firmware-chroot false \
   --memtest false \
-  --security true \
-  --updates true
+  --security true
 
 # package sets
 cp "$ROOT/build/package-lists/"*.list.chroot "$BUILD_DIR/config/package-lists/" 2>/dev/null || true
@@ -70,7 +69,7 @@ cp -r "$ROOT/shell" "$BUILD_DIR/config/includes.chroot/usr/share/revoluxion/shel
 
 # build hook: brand the image + install rlshell desktop entry
 mkdir -p "$BUILD_DIR/config/hooks"
-cat > "$BUILD_DIR/config/hooks/revoluxion-branding.chroot" <<'HOOK'
+cat > "$BUILD_DIR/config/hooks/revoluxion-branding.chroot" <<HOOK
 #!/bin/sh
 set -e
 mkdir -p /etc/revoluxion
@@ -81,7 +80,7 @@ theme=liquid-glass
 budget_ram_mb=1536
 EOF
 cat > /etc/revoluxion/version <<EOF
-${LB_ISO_VOLUME}
+${VERSION}
 EOF
 # default session → rlshell
 if [ -d /usr/share/xsessions ]; then

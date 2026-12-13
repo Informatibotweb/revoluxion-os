@@ -1,0 +1,24 @@
+# Package lists
+
+`minimal.list.chroot` — the **entire** Revoluxion OS package set. One package
+per line, no comments inside the list (live-build compatibility), documented here.
+
+## What is in
+
+| Group | Packages | Why |
+|---|---|---|
+| Live essentials | `live-boot`, `live-config`, `systemd`, `dbus*` | boot a live session at all |
+| Kernel | `linux-image-amd64` | single flavour, no debug symbols |
+| Graphics | `xserver-xorg-*`, `x11-xserver-utils`, `xauth` | Xorg only — no Wayland stacks, no 3D bloat |
+| Session | `lightdm`, `openbox`, `xterm` | display manager + fallback WM |
+| Shell host | `firefox-esr` | guaranteed rlshell host; **Waterfox** is installed by the `revoluxion-waterfox` chroot hook (official CDN, ~90 MB) |
+| Audio/net | `pipewire*`, `wireplumber`, `network-manager`, `bluez` | thin, modern, no PulseAudio legacy |
+| Utils | `sudo`, `curl`, `zram-tools`, fonts, `locales` | essentials only |
+
+## What is deliberately NOT in
+
+GNOME, KDE, Electron, LibreOffice, games, snapd, aptitude, documentation
+packages, `firmware-*` blobs (`--firmware-* false`).
+
+**Every package here must justify its RAM** — see `docs/ram-budget.md`.
+Adding a package = open a PR with the RAM impact stated.
