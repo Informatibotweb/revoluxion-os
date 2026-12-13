@@ -75,6 +75,9 @@ jobs:
             - Desktop: rlshell (Liquid Glass)
             - Browser: Waterfox (falls back to Firefox ESR)
             - Session RAM budget: ≤ 1.5 GB
+            - Boot: legacy BIOS **and** UEFI — one hybrid image (VM, optical, USB in DD mode)
             - Architectures: amd64 (i386/arm64 via `--arch`)
 
-            Write the ISO to a USB stick and boot it. Username: `user`.
+            Write the ISO to a USB stick and boot it — it starts on both BIOS and
+            UEFI machines. The desktop autologins as `user`. VM setup and
+            troubleshooting: `docs/testing.md`.
