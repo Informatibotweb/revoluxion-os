@@ -52,7 +52,17 @@ lb config \
   --firmware-binary false \
   --firmware-chroot false \
   --memtest false \
-  --security true
+  --security true \
+  --mirror-bootstrap http://deb.debian.org/debian/ \
+  --mirror-chroot http://deb.debian.org/debian/ \
+  --mirror-binary http://deb.debian.org/debian/ \
+  --mirror-chroot-security http://security.debian.org/debian-security/ \
+  --mirror-binary-security http://security.debian.org/debian-security/ \
+  --parent-mirror-bootstrap http://deb.debian.org/debian/ \
+  --parent-mirror-chroot http://deb.debian.org/debian/ \
+  --parent-mirror-binary http://deb.debian.org/debian/ \
+  --parent-mirror-chroot-security http://security.debian.org/debian-security/ \
+  --parent-mirror-binary-security http://security.debian.org/debian-security/
 
 # package sets
 cp "$ROOT/build/package-lists/"*.list.chroot "$BUILD_DIR/config/package-lists/" 2>/dev/null || true
